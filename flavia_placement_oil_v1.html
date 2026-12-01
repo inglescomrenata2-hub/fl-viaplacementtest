@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placement Test + Practice — Oil Pollution</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.12.1/html2pdf.bundle.min.js"></script>
+<style>
+  :root{--accent:#E24C3F;--accent-bg:#FCE9E7;--ink:#1A1A1A;--muted:#666;--green:#2E7D32;--blue:#1565C0;--ocean:#0277BD;}
+  *{box-sizing:border-box;}
+  body{font-family:-apple-system,"Segoe UI",Calibri,Arial,sans-serif;color:var(--ink);background:#fafafa;margin:0;padding:24px 12px 60px;line-height:1.65;}
+  .wrap{max-width:840px;margin:0 auto;background:#fff;padding:36px 40px;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.08);}
+  h1{color:var(--accent);font-size:26px;margin:0 0 4px;}
+  h2{color:var(--accent);font-size:17px;margin:36px 0 10px;border-bottom:2px solid var(--accent-bg);padding-bottom:5px;}
+  h3{color:var(--ocean);font-size:15px;margin:20px 0 8px;}
+  .meta{margin:0 0 10px;font-size:14px;color:var(--muted);}
+  .instructions{background:#fff8e6;border-left:4px solid #E8B93A;padding:10px 14px;font-size:14px;font-style:italic;color:#555;margin-bottom:22px;}
+  /* news text */
+  .news-box{background:#f7faff;border:1px solid #bbdefb;border-radius:8px;padding:20px 24px;margin-bottom:4px;}
+  .news-box p{margin:0 0 10px;font-size:15px;}
+  .news-box p:last-child{margin:0;}
+  .vocab-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;}
+  .vword{background:#e3f2fd;border:1px solid #90caf9;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:600;color:var(--blue);}
+  /* sections */
+  .section-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:#f0f0f0;color:#666;padding:2px 8px;border-radius:4px;margin-bottom:8px;}
+  .tip{font-size:13.5px;color:#666;font-style:italic;margin-bottom:12px;}
+  ol{padding-left:20px;}
+  ol li{margin-bottom:14px;font-size:15px;}
+  /* inputs */
+  input.gap{border:none;border-bottom:2px solid #bbb;background:transparent;font-size:15px;font-family:inherit;padding:2px 4px;color:var(--accent);font-weight:600;}
+  input.gap:focus{outline:none;border-bottom-color:var(--accent);}
+  input.gap.w-sm{width:160px;}
+  input.gap.w-md{width:220px;}
+  input.gap.w-lg{width:280px;}
+  textarea{width:100%;border:1px solid #ccc;border-radius:6px;padding:12px;font-family:inherit;font-size:14.5px;resize:vertical;margin-top:4px;}
+  /* MC */
+  .mc-item{margin-bottom:14px;font-size:15px;}
+  .mc-opts{margin-top:5px;padding-left:16px;}
+  .mc-opts label{margin-right:16px;font-size:14px;color:#444;cursor:pointer;}
+  /* TF */
+  .tf-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:15px;}
+  .tf-item .stmt{flex:1;}
+  .tf-item .tf-btns{display:flex;gap:6px;white-space:nowrap;}
+  .tf-btns label{font-size:13px;border:1px solid #ccc;border-radius:12px;padding:3px 10px;cursor:pointer;color:#555;}
+  input[type=radio]:checked + span{font-weight:700;}
+  /* buttons */
+  .check-btn{margin-top:12px;background:var(--accent);color:#fff;border:none;padding:8px 20px;border-radius:20px;font-size:13.5px;cursor:pointer;font-weight:600;}
+  .check-btn:hover{background:#c93b2e;}
+  /* answers */
+  .answers{margin-top:10px;background:#f1f8f1;border-left:4px solid #4caf50;padding:12px 16px;font-size:14px;color:#1b5e20;line-height:2;}
+  .hidden{display:none;}
+  /* score */
+  .score-box{margin-top:14px;background:var(--accent-bg);border-left:4px solid var(--accent);padding:12px 16px;font-size:15px;font-weight:700;color:#8A2E23;display:none;}
+  /* speaking */
+  .speak-card{background:#f7faff;border:1px solid #bbdefb;border-radius:8px;padding:16px 20px;margin-bottom:12px;}
+  .speak-card .prompt-text{font-size:15px;font-weight:600;color:#0d47a1;margin-bottom:8px;}
+  .speak-card .sub{font-size:13px;color:#555;margin-bottom:10px;}
+  .timer-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .timer-display{font-size:22px;font-weight:700;color:var(--accent);min-width:52px;}
+  .prog{flex:1;min-width:120px;height:8px;background:#e0e0e0;border-radius:4px;overflow:hidden;}
+  .prog-bar{height:100%;background:var(--accent);border-radius:4px;width:100%;transition:width 1s linear;}
+  .t-btn{background:var(--ocean);color:#fff;border:none;padding:6px 14px;border-radius:14px;font-size:13px;cursor:pointer;font-weight:600;}
+  .t-btn:hover{background:#01579b;}
+  /* footer */
+  .footer-actions{margin-top:44px;text-align:center;}
+  .save-btn{background:#1a7a3c;color:#fff;border:none;padding:12px 26px;border-radius:22px;font-size:15px;cursor:pointer;font-weight:700;box-shadow:0 2px 6px rgba(26,122,60,.35);}
+  .save-btn:disabled{background:#9bbfa6;cursor:wait;}
+  .pdf-name-row{margin:14px 0;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;}
+  .pdf-name-row input{border:1px solid #ccc;border-radius:6px;padding:8px 10px;font-size:14px;font-family:inherit;width:260px;}
+  .save-note{font-size:12.5px;color:#888;margin:10px 0;}
+  /* teacher key */
+  .teacher-key{background:#fffde7;border:2px dashed #f9a825;border-radius:8px;padding:16px 20px;margin-top:40px;}
+  .teacher-key h3{color:#e65100;margin:0 0 10px;}
+  .teacher-key p,.teacher-key li{font-size:13.5px;color:#4e342e;}
+  .key-label{font-weight:700;color:#bf360c;}
+  /* divider */
+  .divider{border:none;border-top:2px solid var(--accent-bg);margin:36px 0;}
+</style>
+</head>
+<body>
+<div class="wrap" id="pdfContent">
+
+  <h1>Placement Test + Practice</h1>
+  <p class="meta"><strong>Aluno(a):</strong> <span id="studentNameDisplay">___________</span> &nbsp;|&nbsp; Oil Pollution in the Sea · Grammar Review · ~40 min</p>
+  <p class="instructions">Preencha aqui mesmo. Suas respostas ficam salvas automaticamente. Use o PDF no final para guardar.</p>
+
+  <!-- ══════════════════════════════════════════════
+       PART A — READING + PLACEMENT TEST
+  ═══════════════════════════════════════════════ -->
+  <h2>Part A — Reading &amp; Placement Test</h2>
+  <span class="section-tag">Reading + Grammar Review · ~15 min</span>
+
+  <h3>📰 Read the text</h3>
+  <div class="news-box">
+    <p>In February 2023, the tanker <em>MT Princess Empress</em> sank in the Philippine Sea after engine trouble in rough waters. The ship was carrying about 800,000 litres of industrial fuel oil. When the tanker went down, the oil began to leak into the ocean, and within days it had reached the shores of Mindoro Island, staining beaches and killing marine life.</p>
+    <p>Volunteers and coastguard officials worked together to collect oil and debris, but neither the volunteers nor the authorities could stop the oil from returning with the tide. Scientists warned that both coral reefs and sea grass beds — covering around 36,000 hectares — were in danger. Experts debated whether the wreck could be safely sealed, or whether the fuel would continue to leak for months.</p>
+    <p>If the ship had been carrying less oil, the environmental damage would have been smaller. If authorities seal the wreck soon, marine ecosystems may still recover. Had the tanker followed a different route, it might not have sunk at all. By the time rescue teams arrived, the oil had already spread across a vast area of the sea. Neither the government nor the shipping company had prepared adequately for a disaster of this scale.</p>
+    <p>Oil spills like this one remind us that we must protect our oceans — not just for marine life, but for the millions of people who depend on the sea for food and income. The question is not whether we will face more spills, but whether we are ready to respond to them.</p>
+  </div>
+
+  <div class="vocab-row">
+    <span class="vword">tanker</span>
+    <span class="vword">sank / sink</span>
+    <span class="vword">leak</span>
+    <span class="vword">debris</span>
+    <span class="vword">coastguard</span>
+    <span class="vword">coral reefs</span>
+    <span class="vword">wreck</span>
+    <span class="vword">seal (v.)</span>
+    <span class="vword">ecosystem</span>
+    <span class="vword">scale (n.)</span>
+    <span class="vword">neither…nor</span>
+    <span class="vword">whether</span>
+  </div>
+
+  <hr class="divider">
+
+  <!-- A1 — True / False / Not Given -->
+  <h3>A1 — True, False or Not Given?</h3>
+  <p class="tip">Baseie suas respostas <em>apenas</em> no texto.</p>
+  <ol id="tfList">
+    <li class="tf-item"><span class="stmt">The MT Princess Empress was carrying passengers when it sank.</span>
+      <span class="tf-btns">
+        <label><input type="radio" name="tf1" value="F"> False</label>
+        <label><input type="radio" name="tf1" value="T"> True</label>
+        <label><input type="radio" name="tf1" value="N"> Not Given</label>
+      </span></li>
+    <li class="tf-item"><span class="stmt">Both coral reefs and sea grass were identified as being at risk.</span>
+      <span class="tf-btns">
+        <label><input type="radio" name="tf2" value="F"> False</label>
+        <label><input type="radio" name="tf2" value="T"> True</label>
+        <label><input type="radio" name="tf2" value="N"> Not Given</label>
+      </span></li>
+    <li class="tf-item"><span class="stmt">The government had a detailed emergency plan in place before the spill.</span>
+      <span class="tf-btns">
+        <label><input type="radio" name="tf3" value="F"> False</label>
+        <label><input type="radio" name="tf3" value="T"> True</label>
+        <label><input type="radio" name="tf3" value="N"> Not Given</label>
+      </span></li>
+    <li class="tf-item"><span class="stmt">Scientists were unsure whether the wreck could be sealed.</span>
+      <span class="tf-btns">
+        <label><input type="radio" name="tf4" value="F"> False</label>
+        <label><input type="radio" name="tf4" value="T"> True</label>
+        <label><input type="radio" name="tf4" value="N"> Not Given</label>
+      </span></li>
+  </ol>
+  <button class="check-btn no-pdf" onclick="checkTF()">Verificar</button>
+  <div id="tfScore" class="score-box"></div>
+  <button class="check-btn no-pdf" style="margin-top:8px;background:#555;" onclick="toggle('ansTF')">Mostrar gabarito</button>
+  <div id="ansTF" class="answers hidden">
+    1. <strong>False</strong> — era combustível industrial, não passageiros<br>
+    2. <strong>True</strong> — "both coral reefs and sea grass beds… were in danger"<br>
+    3. <strong>Not Given</strong> — o texto diz que nenhum se preparou adequadamente, mas não menciona plano<br>
+    4. <strong>True</strong> — "debated whether the wreck could be safely sealed"
+  </div>
+
+  <hr class="divider">
+
+  <!-- A2 — Grammar Placement: identificar estruturas no texto -->
+  <h3>A2 — Grammar Spot: find it in the text</h3>
+  <p class="tip">Encontre no texto uma frase que usa cada estrutura. Escreva a frase abaixo.</p>
+  <ol>
+    <li><strong>3rd conditional</strong> (If + past perfect → would have)<br>
+      <input class="gap w-lg" placeholder="Copy the sentence here..."><br>
+      <input class="gap w-lg" placeholder="...continue if needed"></li>
+    <li><strong>Neither … nor</strong><br>
+      <input class="gap w-lg" placeholder="Copy the sentence here..."><br>
+      <input class="gap w-lg" placeholder="...continue if needed"></li>
+    <li><strong>Whether</strong> (expressing doubt or choice)<br>
+      <input class="gap w-lg" placeholder="Copy the sentence here..."></li>
+    <li><strong>Past perfect</strong> (had + past participle)<br>
+      <input class="gap w-lg" placeholder="Copy the sentence here..."></li>
+  </ol>
+  <button class="check-btn no-pdf" onclick="toggle('ansSpot')">Mostrar gabarito</button>
+  <div id="ansSpot" class="answers hidden">
+    1. <strong>"If the ship had been carrying less oil, the environmental damage would have been smaller."</strong> / "Had the tanker followed a different route, it might not have sunk at all."<br>
+    2. <strong>"Neither the government nor the shipping company had prepared adequately…"</strong> / "neither the volunteers nor the authorities could stop…"<br>
+    3. <strong>"Experts debated whether the wreck could be safely sealed, or whether the fuel would continue to leak…"</strong> / "The question is not whether we will face more spills, but whether we are ready…"<br>
+    4. <strong>"By the time rescue teams arrived, the oil had already spread across a vast area…"</strong> / "Neither the government nor the shipping company had prepared adequately…"
+  </div>
+
+  <hr class="divider">
+
+  <!-- A3 — Grammar Placement: produção controlada -->
+  <h3>A3 — Grammar Placement: complete the sentences</h3>
+  <p class="tip">Complete cada frase sobre o derramamento. Use a estrutura indicada.</p>
+  <ol>
+    <li><em>(1st conditional)</em> If the authorities seal the wreck this week, the coral reefs <input class="gap w-md" placeholder="..."> a chance to recover.</li>
+    <li><em>(2nd conditional)</em> If I were a marine biologist, I <input class="gap w-md" placeholder="..."> for the coral reef restoration project.</li>
+    <li><em>(3rd conditional)</em> If the tanker <input class="gap w-md" placeholder="..."> a safer route, it would not have sunk.</li>
+    <li><em>(Mixed conditional)</em> If the company <input class="gap w-md" placeholder="..."> its safety protocols, the wreck <input class="gap w-md" placeholder="..."> still leaking today.</li>
+    <li><em>(Question tag)</em> The oil spill caused serious damage to the ecosystem, <input class="gap w-sm" placeholder="___?">.</li>
+    <li><em>(Either … or)</em> Experts say we need <input class="gap w-sm" placeholder="either"> to seal the wreck <input class="gap w-sm" placeholder="or"> to remove the fuel completely — there is no middle ground.</li>
+  </ol>
+  <button class="check-btn no-pdf" onclick="toggle('ansA3')">Mostrar gabarito</button>
+  <div id="ansA3" class="answers hidden">
+    1. <strong>will have / will get</strong> (any logical 1st conditional result)<br>
+    2. <strong>would volunteer / would work</strong><br>
+    3. <strong>had taken / had followed</strong><br>
+    4. <strong>had updated / had followed</strong> … <strong>wouldn't be / would not be</strong><br>
+    5. <strong>didn't it?</strong><br>
+    6. <strong>either … or</strong> (já preenchidos como pista)
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       PART B — WRITING
+  ═══════════════════════════════════════════════ -->
+  <hr class="divider">
+  <h2>Part B — Writing Practice</h2>
+  <span class="section-tag">Writing · ~12 min</span>
+  <p class="tip">Escreva um parágrafo curto (5–7 frases). Use pelo menos <strong>3 estruturas</strong> das que você praticou: conditional, past perfect, either/neither/whether, question tag.</p>
+  <p style="font-size:15px;"><strong>Prompt:</strong> Think about an environmental or geological event you know about — a landslide, a volcanic eruption, an oil spill near a drilling site, a flood. What happened? What would have been different if people had acted earlier? What should happen now?</p>
+  <p style="font-size:13px;color:#999;">✏️ Try to use: "If … had …, … would have …" · "By the time … , … had already …" · "Whether … or …" · a question tag · "neither … nor"</p>
+  <textarea rows="7" placeholder="Write your response here (5–7 sentences)..."></textarea>
+
+  <!-- ══════════════════════════════════════════════
+       PART C — SPEAKING
+  ═══════════════════════════════════════════════ -->
+  <hr class="divider">
+  <h2>Part C — Speaking Practice</h2>
+  <span class="section-tag">Speaking · ~12 min</span>
+  <p class="tip">Leia o prompt, pense por 15–20 segundos e fale pelo tempo indicado. Pressione Start quando estiver pronta.</p>
+
+  <div class="speak-card">
+    <div class="prompt-text">🗣 Card 1 — Summary (60 seconds)</div>
+    <div class="sub">In your own words, summarise what happened with the MT Princess Empress oil spill. What caused it? What were the consequences? Who was involved?</div>
+    <div class="timer-row">
+      <span class="timer-display" id="td1">1:00</span>
+      <div class="prog"><div class="prog-bar" id="pb1"></div></div>
+      <button class="t-btn no-pdf" onclick="startT(1,60)">▶ Start</button>
+      <button class="t-btn no-pdf" style="background:#888;" onclick="resetT(1,60)">↺</button>
+    </div>
+  </div>
+
+  <div class="speak-card">
+    <div class="prompt-text">🗣 Card 2 — Opinion (90 seconds)</div>
+    <div class="sub">Do you think companies and governments do enough to prevent oil spills? Use conditionals to talk about what should have happened — and what should happen in future. <em>E.g. "If the company had maintained the tanker properly…"</em></div>
+    <div class="timer-row">
+      <span class="timer-display" id="td2">1:30</span>
+      <div class="prog"><div class="prog-bar" id="pb2"></div></div>
+      <button class="t-btn no-pdf" onclick="startT(2,90)">▶ Start</button>
+      <button class="t-btn no-pdf" style="background:#888;" onclick="resetT(2,90)">↺</button>
+    </div>
+  </div>
+
+  <div class="speak-card">
+    <div class="prompt-text">🗣 Card 3 — Personal connection (60 seconds)</div>
+    <div class="sub">As a geologist, have you ever worked near a site with environmental risk? Whether or not you have direct experience, what would YOU do if you discovered a geological risk near a water source?</div>
+    <div class="timer-row">
+      <span class="timer-display" id="td3">1:00</span>
+      <div class="prog"><div class="prog-bar" id="pb3"></div></div>
+      <button class="t-btn no-pdf" onclick="startT(3,60)">▶ Start</button>
+      <button class="t-btn no-pdf" style="background:#888;" onclick="resetT(3,60)">↺</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       TEACHER KEY
+  ═══════════════════════════════════════════════ -->
+  <div class="teacher-key no-pdf">
+    <h3>🔑 Chave para a Renata — Placement Checklist</h3>
+    <p><span class="key-label">Reading (A1):</span> 4 itens. Acertou 4 → ótima leitura crítica. 2–3 → ok. ≤1 → revisar TF/Not Given.</p>
+    <p><span class="key-label">Grammar Spot (A2):</span> Conseguiu identificar as estruturas no texto? Se errou 3rd cond. ou mixed cond., aprofundar. Se confundiu "whether" com "if", corrigir.</p>
+    <p><span class="key-label">Grammar Production (A3):</span></p>
+    <ul>
+      <li>Itens 1–2: 1st e 2nd conditional — observe a escolha do verbo modal.</li>
+      <li>Item 3: 3rd conditional — verificar "had + pp" na if-clause.</li>
+      <li>Item 4: Mixed — mais desafiador. Errou? Revisar mixed conditionals.</li>
+      <li>Item 5: Question tag — observe concordância (did/didn't, was/wasn't).</li>
+      <li>Item 6: Either…or — estrutura de correlação.</li>
+    </ul>
+    <p><span class="key-label">Writing (B):</span> Avalie: variedade de estruturas · coerência · vocabulário do texto usado? (leak, debris, ecosystem, seal, wreck)</p>
+    <p><span class="key-label">Speaking (C):</span> Avalie: fluência · uso espontâneo de conditionals · pronúncia de <em>debris</em> [dəˈbriː], <em>coral</em> [ˈkɒrəl], <em>ecosystem</em> [ˈiːkəʊˌsɪstəm].</p>
+    <p style="margin-top:12px;font-weight:600;color:#bf360c;">Resultado esperado (B1→B2): acertar ≥3/4 no TF, completar 4–6 itens do A3 corretamente, writing com pelo menos 2 estruturas variadas, speaking fluente nos Cards 1 e 3.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-actions no-pdf">
+    <p class="save-note">💾 Respostas salvas automaticamente.</p>
+    <div class="pdf-name-row">
+      <label for="studentNameInput" style="font-size:13.5px;color:#555;">Seu nome:</label>
+      <input type="text" id="studentNameInput" placeholder="Ex: Flávia">
+    </div>
+    <button class="save-btn" id="saveBtn" onclick="saveAsPDF()">💾 Salvar como PDF</button>
+  </div>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'flavia_placement_oil_v1';
+
+  /* ── autosave ── */
+  function getFields(){ return Array.from(document.querySelectorAll('#pdfContent input, #pdfContent select, #pdfContent textarea')); }
+  function saveAnswers(){
+    const d = {};
+    getFields().forEach((el,i)=>{
+      if(el.type==='radio'){ if(el.checked) d['r_'+el.name+'_'+el.value]=true; }
+      else d['f'+i]=el.value;
+    });
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }catch(e){}
+  }
+  function loadAnswers(){
+    let raw; try{ raw=localStorage.getItem(STORAGE_KEY); }catch(e){}
+    if(!raw) return;
+    const d=JSON.parse(raw);
+    getFields().forEach((el,i)=>{
+      if(el.type==='radio'){ if(d['r_'+el.name+'_'+el.value]) el.checked=true; }
+      else if(('f'+i) in d) el.value=d['f'+i];
+    });
+  }
+  document.addEventListener('input', saveAnswers);
+  document.addEventListener('change', saveAnswers);
+
+  /* ── TF check ── */
+  const TF_KEY = {tf1:'F', tf2:'T', tf3:'N', tf4:'T'};
+  function checkTF(){
+    let score=0, total=Object.keys(TF_KEY).length;
+    Object.entries(TF_KEY).forEach(([name,correct])=>{
+      const sel = document.querySelector(`input[name="${name}"]:checked`);
+      if(sel && sel.value===correct) score++;
+    });
+    const box = document.getElementById('tfScore');
+    box.style.display='block';
+    box.textContent = `Resultado: ${score} / ${total} corretas`;
+  }
+
+  /* ── toggle ── */
+  function toggle(id){ document.getElementById(id).classList.toggle('hidden'); }
+
+  /* ── textarea auto-grow ── */
+  document.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>{t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px';}));
+
+  /* ── student name ── */
+  const nameInput=document.getElementById('studentNameInput');
+  const nameDisplay=document.getElementById('studentNameDisplay');
+  nameInput.addEventListener('input',()=>{ nameDisplay.textContent=nameInput.value.trim()||'___________'; });
+
+  /* ── timers ── */
+  const timers={};
+  function startT(n, total){
+    if(timers[n]) return;
+    let remaining=total;
+    updateTimer(n,remaining,total);
+    timers[n]=setInterval(()=>{
+      remaining--;
+      updateTimer(n,remaining,total);
+      if(remaining<=0){ clearInterval(timers[n]); delete timers[n]; }
+    },1000);
+  }
+  function resetT(n,total){
+    if(timers[n]){ clearInterval(timers[n]); delete timers[n]; }
+    updateTimer(n,total,total);
+  }
+  function updateTimer(n,remaining,total){
+    const m=Math.floor(remaining/60), s=remaining%60;
+    document.getElementById('td'+n).textContent=m+':'+(s<10?'0':'')+s;
+    const pct=Math.max(0,remaining/total*100);
+    document.getElementById('pb'+n).style.width=pct+'%';
+  }
+
+  /* ── PDF ── */
+  function saveAsPDF(){
+    const btn=document.getElementById('saveBtn');
+    btn.disabled=true; btn.textContent='⏳ Gerando...';
+    document.querySelectorAll('.no-pdf').forEach(el=>el.style.visibility='hidden');
+    const name=nameInput.value.trim()||'aluno';
+    html2pdf().set({
+      margin:[10,10,10,10],
+      filename: STORAGE_KEY+'_'+name.replace(/[^a-z0-9]+/gi,'_')+'.pdf',
+      image:{type:'jpeg',quality:.98},
+      html2canvas:{scale:2,useCORS:true},
+      jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+      pagebreak:{mode:['avoid-all','css','legacy']}
+    }).from(document.getElementById('pdfContent')).save().then(()=>{
+      document.querySelectorAll('.no-pdf').forEach(el=>el.style.visibility='');
+      btn.disabled=false; btn.textContent='💾 Salvar como PDF';
+    });
+  }
+
+  window.addEventListener('load',()=>{ loadAnswers(); nameDisplay.textContent=nameInput.value.trim()||'___________'; });
+</script>
+</body>
+</html>
